@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: theme('fontFamily.sans');
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@layer components {
+  /* -------------------------------------------------------------------------
+     Premium frosted-glass surface.
+     Layered for depth: a translucent fill, a saturated blur so colors behind
+     stay vivid, a hairline top-light border, and a soft elevation shadow plus
+     an inner top highlight to mimic light catching the glass edge.
+  ------------------------------------------------------------------------- */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.45),
+      0 8px 16px -4px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  }
+
+  /* Slightly brighter glass for raised/interactive surfaces (dropdown panel). */
+  .glass-strong {
+    background-color: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+      0 20px 45px -12px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  }
+}
+
+@layer utilities {
+  /* Keeps light text legible over bright themes (sunny) and dark text crisp
+     over light themes (snowy) — a faint, theme-agnostic shadow. */
+  .text-readable {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Thin, elegant, auto-hiding scrollbar for the dropdown. */
+  .scrollbar-elegant {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  }
+  .scrollbar-elegant::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-elegant::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-elegant::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 9999px;
+  }
+  .scrollbar-elegant::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Dropdown entrance: fade in while sliding down a few px. */
+  .animate-dropdown {
+    animation: dropdown-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: top center;
+  }
+}
+
+@keyframes dropdown-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
